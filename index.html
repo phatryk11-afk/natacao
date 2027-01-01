@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aulas de natação</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04222f);--ink:light-dark(#05303f,#e9fbff);--soft:light-dark(#4a6873,#a5c6d1);--line:light-dark(#cfe3e9,#1c4555);--pool:light-dark(#19b5d6,#0b6f8d);--deep:light-dark(#05303f,#021722);--red:#e5352b;--tint:light-dark(#e2f6fa,#0b3444)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+main{flex:1;overflow-y:auto}
+section{max-width:760px;margin:auto;padding:20px 16px 28px}
+h1{font-size:34px;line-height:1.05;font-weight:800;margin:0 0 4px}h2{font-size:20px;margin:26px 0 8px}p{margin:0 0 14px;color:var(--soft)}
+button,input,select{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 14px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--deep);color:#fff;border-color:var(--deep)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 110px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main>
+<style>
+#v-login{max-width:none;padding:0}#v-login svg{display:block;width:100%;height:clamp(190px,32vh,300px);background:var(--pool)}
+.in{max-width:460px;margin:auto;padding:22px 16px 30px}.in label{display:block;margin-bottom:12px;font-weight:600}.in input,.in select{display:block;width:100%;margin-top:4px;font-weight:400}.in button{width:100%;margin-bottom:10px}.in .lk{border:0;background:none;text-decoration:underline}
+.demo{font-size:14px;margin:4px 0 14px}
+</style>
+<section id="v-login" hidden>
+<svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h400v200H0z" fill="var(--pool)"/><path d="M0 0h400v46H0zM0 104h400v46H0z" fill="#fff" opacity=".12"/><g fill="none" stroke="#fff" stroke-width="7"><path d="M-40 48h480M-40 102h480M-40 156h480"/><path d="M-40 48h480M-40 102h480M-40 156h480" stroke="#e5352b" stroke-dasharray="16 16"/></g><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"><path d="M150 68q12-8 24 0t24 0M150 84q12-8 24 0t24 0M60 122q12-8 24 0t24 0M60 138q12-8 24 0t24 0M205 18q12-8 24 0t24 0M205 34q12-8 24 0t24 0"/></g><g><path d="M222 75q26-26 48-12" fill="none" stroke="#c98258" stroke-width="9" stroke-linecap="round"/><circle cx="224" cy="76" r="15" fill="#e5352b"/><path d="M214 65q11 10 0 22" fill="none" stroke="#fff" stroke-width="3"/><path d="M134 129q26-24 48-10" fill="none" stroke="#8a5233" stroke-width="9" stroke-linecap="round"/><circle cx="136" cy="130" r="15" fill="#05303f"/><path d="M126 119q11 10 0 22" fill="none" stroke="#fff" stroke-width="3"/><path d="M279 25q26-24 48-10" fill="none" stroke="#e0a57e" stroke-width="9" stroke-linecap="round"/><circle cx="281" cy="26" r="15" fill="#ffd83d"/><path d="M271 15q11 10 0 22" fill="none" stroke="#05303f" stroke-width="3"/></g></svg>
+<div class="in"><h1 id="lt"></h1><p id="ls"></p>
+<label id="pl">Testar como<select id="papel"><option value="adm">Gerente geral (você)</option><option value="ger">Gerente (outro professor)</option></select></label>
+<button id="goo" class="go">Continuar com Google</button><p id="lerr" role="alert"></p><p class="demo" id="ou" style="text-align:center;margin:4px 0 8px">ou use seu e-mail</p>
+<form id="fl"><label>E-mail<input id="lmail" type="email" autocomplete="off" maxlength="80"></label><label>Senha<input id="lsenha" type="password" autocomplete="new-password"></label>
+<p class="demo">Demonstração: não digite sua senha verdadeira. Pode deixar em branco e tocar em Entrar.</p><button>Entrar</button></form>
+<form id="fr"><label>Seu nome<input id="rnome" required maxlength="60" autocomplete="off"></label><label>WhatsApp<input id="rzap" type="tel" maxlength="20" autocomplete="off"></label><label>E-mail<input id="rmail" type="email" maxlength="80" autocomplete="off"></label><label>Condomínio<select id="rcond"></select></label><label>Nome do aluno<input id="ralu" maxlength="60" autocomplete="off"></label><label>Idade do aluno<input id="rid" type="number" inputmode="numeric" min="0" max="110"></label><label>Crie uma senha<input id="rsenha" type="password" autocomplete="new-password"></label>
+<p class="demo">Demonstração: nada é enviado, e a conta ainda não é criada de verdade. Não use sua senha real.</p><button class="go">Criar conta</button></form>
+<button id="irreg">Criar conta de responsável</button><button id="irprof" class="lk">Sou professor</button><button id="irent" class="lk">Voltar para o login</button></div></section>
+<style>
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px}.chips button{flex:none;text-align:left;line-height:1.2}.chips small{display:block;font-weight:400;font-size:13px}
+.chips [aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.pool{background:var(--pool);border:8px solid var(--tint);border-radius:18px;overflow:hidden}
+.lane{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:62px;border:0;border-radius:0;background:none;color:light-dark(#032733,#fff);padding:8px 14px 8px 62px;text-align:left}
+.lane+.lane::before{content:"";position:absolute;inset:-3px 0 auto;height:6px;background:repeating-linear-gradient(90deg,#fff 0 14px,var(--red) 14px 28px)}
+.lane svg{position:absolute;left:12px;top:13px;width:40px;height:36px;opacity:.45;transition:left .5s}
+.lane[aria-pressed=true]{background:#ffffff38}.lane[aria-pressed=true] svg{left:calc(100% - 54px);opacity:1}
+.lane[aria-pressed=true]{padding-left:16px;padding-right:66px}.lane span{font-size:14px;font-weight:400;flex:none}
+.sum{display:flex;align-items:baseline;gap:8px;margin:14px 0}.sum b{font-size:32px;line-height:1}
+</style>
+<section id="v-chamada"><h1>Chamada</h1><p id="data"></p>
+<div class="chips" id="turmas"></div><div class="pool" id="pool"></div>
+<div class="sum" aria-live="polite" id="sum"></div>
+<div class="row"><button id="todos">Marcar todos</button><button id="limpar">Limpar</button></div><button class="sair" style="margin-top:16px;width:100%">Sair</button>
+<p style="margin-top:16px;font-size:14px">Alunos e turmas são exemplos. O que você mudar fica só neste aparelho.</p></section>
+<style>
+.al{border-bottom:1px solid var(--line)}.al>button{width:100%;border:0;border-radius:0;padding:12px 4px;text-align:left;display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:none}
+.al small{font-weight:400;color:var(--soft);font-size:14px}.bar{grid-column:1/-1;height:8px;border-radius:8px;background:var(--tint);overflow:hidden}.bar i{display:block;height:100%;background:var(--pool)}
+.sk{display:flex;flex-wrap:wrap;gap:8px;padding:4px 4px 16px}.sk [aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:light-dark(#032733,#fff)}.sk .del{color:light-dark(#b3170e,#ff9c94)}
+</style>
+<section id="v-alunos" hidden><h1>Alunos</h1><p>Toque no nome para marcar o que ele já aprendeu.</p>
+<input id="busca" type="search" placeholder="Buscar aluno" aria-label="Buscar aluno" style="width:100%"><div id="lista"></div>
+<h2 id="ha">Novo aluno</h2><form id="fa" class="row"><input id="nome" placeholder="Nome" aria-label="Nome do aluno" required maxlength="40"><select id="tsel" aria-label="Turma"></select><button class="go">Adicionar</button></form></section>
+<style>
+.total{background:var(--pool);color:light-dark(#032733,#fff);border-radius:18px;padding:18px;margin:0 0 10px}.total b{display:block;font-size:52px;line-height:1;font-weight:800}
+.se{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:10px 4px}.se b{font-size:20px;flex:0 0 104px}.se span{flex:1}
+</style>
+<section id="v-treino" hidden><h1>Treino</h1><p>Monte as séries e o app soma os metros.</p>
+<div class="total"><b id="tot"></b><span id="tots"></span></div><div id="series"></div><button id="undo" hidden style="margin-top:10px">Desfazer remoção</button>
+<h2 id="ht">Nova série</h2><form id="ft" class="row"><input id="rep" type="number" inputmode="numeric" min="1" max="100" placeholder="Repetições" aria-label="Repetições" required><input id="met" type="number" inputmode="numeric" min="5" max="5000" placeholder="Metros" aria-label="Metros" required><select id="est" aria-label="Tipo de nado"><option>Crawl</option><option>Costas</option><option>Peito</option><option>Borboleta</option><option>Pernada</option><option>Livre</option></select><button class="go">Adicionar</button></form></section>
+<style>
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.g button{background:var(--pool);border:0;border-bottom:6px solid var(--deep);color:light-dark(#032733,#fff);min-height:104px;text-align:left;font-size:15px;overflow-wrap:anywhere;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.g b{font-size:34px;line-height:1;font-weight:800}
+.info{border-bottom:1px solid var(--line);padding:14px 0}.info b{display:block;font-size:18px}.info span{color:var(--soft)}.info a{display:inline-block;padding:10px 0;color:inherit;font-weight:600}
+#fc label{display:block;margin-bottom:10px;font-weight:600}#fc input{display:block;width:100%;margin-top:4px;font-weight:400}
+</style>
+<section id="v-locais" hidden>
+<div id="esc"><h1>Onde você mora?</h1><p>Escolha seu condomínio para ver as informações das aulas de natação.</p><h2>Ecopark</h2><div class="g" id="g0"></div><h2>Ecospace</h2><div class="g" id="g1"></div></div>
+<div id="con" hidden><button id="volta" style="margin-bottom:18px">Trocar condomínio</button><h1 id="cn"></h1><div class="info"><b>Localização</b><span id="ce"></span><br><a id="cm" target="_blank" rel="noopener">Abrir no mapa</a></div><div class="info"><b>Aulas de natação</b><span>Informações em breve</span></div>
+<form id="fc"><h2>Editar condomínio</h2><label>Nome<input id="cnome" required maxlength="40"></label><label>Endereço<input id="cend" maxlength="160" placeholder="Rua, número, bairro, cidade"></label><button class="go">Salvar</button> <span id="ok" role="status"></span></form></div>
+<button id="modo" style="margin-top:26px;width:100%"></button><button class="sair" style="margin-top:10px;width:100%">Sair</button></section>
+<style>
+.pe{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;min-height:58px;padding:8px 2px;background:none}
+.pe i{flex:none;width:52px;height:30px;border-radius:30px;background:light-dark(#8fa8b1,#456674);position:relative}.pe i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.pe[aria-checked=true] i{background:light-dark(#0a86a3,#19b5d6)}.pe[aria-checked=true] i::after{left:25px}
+#fe label{display:block;margin-bottom:10px;font-weight:600}#fe input{display:block;width:100%;margin-top:4px;font-weight:400}
+</style>
+<section id="v-equipe" hidden><h1>Equipe</h1><p>Só o gerente geral vê esta tela. Versão de teste: o que você preencher aqui fica só neste aparelho e ainda não libera o acesso de ninguém.</p>
+<form id="fe"><h2>Gerente geral</h2><p>Você. Pode tudo, inclusive mudar o que o outro gerente faz.</p><label>Nome<input id="g0n" maxlength="40" autocomplete="off"></label><label>Gmail<input id="g0e" type="email" maxlength="80" autocomplete="off"></label>
+<h2>Gerente</h2><p>Sempre pode fazer a chamada e marcar a evolução dos alunos.</p><label>Nome<input id="g1n" maxlength="40" autocomplete="off"></label><label>Gmail<input id="g1e" type="email" maxlength="80" autocomplete="off"></label><button class="go">Salvar equipe</button> <span id="eok" role="status"></span></form>
+<h2>O que o gerente também pode fazer</h2><div id="perm"></div></section>
+</main>
+<style>
+nav{display:flex;background:var(--deep);padding:6px 8px max(6px,env(safe-area-inset-bottom,0px));justify-content:center}nav button{flex:1 1 0;max-width:180px;padding:8px 2px;font-size:clamp(13px,3.8vw,16px);background:none;border:0;color:#b8dbe5;min-height:50px}nav [aria-current=page]{background:var(--pool);color:light-dark(#032733,#fff)}
+</style>
+<nav aria-label="Telas"><button data-v="chamada">Chamada</button><button data-v="alunos">Alunos</button><button data-v="treino">Treino</button><button data-v="locais">Locais</button><button data-v="equipe" id="neq">Equipe</button></nav>
+<script>{
+const $=i=>document.getElementById(i),K='natacao1',
+esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+T=[['Infantil','08:00'],['Iniciantes','09:00'],['Adultos','18:30']],
+H=['Respiração','Flutuação','Pernada','Crawl','Costas','Peito','Borboleta'],
+hoje=()=>{const d=new Date();return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')},
+swim='<svg viewBox="0 0 40 36" aria-hidden="true"><path d="M2 12q6-5 12 0M2 25q6-5 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="18" r="11" fill="#e5352b"/><path d="M18 11q8 7 0 14" fill="none" stroke="#fff" stroke-width="2.5"/></svg>';
+let S={v:'chamada',l:-1,mor:0,u:'',tela:'entrar',eq:[{n:'',e:''},{n:'',e:''}],perm:{add:1,tre:1,rem:0,loc:0},c:[1,2,3,4,5,6,7].map(n=>({n:'Ecopark '+n,e:''})).concat([1,2,3].map(n=>({n:'Ecospace '+n,e:''}))),t:0,open:0,id:9,p:{},
+a:[[1,'Ana Beatriz',0,[0,1,2]],[2,'João Pedro',0,[0,1]],[3,'Lívia',0,[0]],[4,'Miguel',0,[0,1,2,3]],[5,'Carlos',1,[0,1,2]],[6,'Fernanda',1,[0,1]],[7,'Roberto',2,[0,1,2,3,4]],[8,'Sandra',2,[0,1,2,3,4,5]]].map(([id,n,t,h])=>({id,n,t,h})),
+s:[{r:1,m:200,e:'Livre'},{r:4,m:50,e:'Pernada'},{r:8,m:50,e:'Crawl'}]},last=null;
+const F=['busca','nome','tsel','rep','met','est','cnome','cend','lmail','rnome','rzap','rmail','rcond','ralu','rid','papel','g0n','g0e','g1n','g1e'],
+PE=[['add','Adicionar alunos'],['rem','Remover alunos'],['tre','Mudar treinos'],['loc','Editar condomínios']],
+pode=k=>S.u==='adm'||(S.u==='ger'&&!!S.perm[k]),
+eqv=()=>{S.eq.forEach((g,i)=>{$('g'+i+'n').value=g.n;$('g'+i+'e').value=g.e});$('eok').textContent=''},
+topo=()=>{document.querySelector('main').scrollTop=0},
+cond=()=>{$('rcond').innerHTML=S.c.map((c,i)=>`<option value="${i}">${esc(c.n)}</option>`).join('')},
+abre=()=>{const c=S.c[S.l];if(c){$('cnome').value=c.n;$('cend').value=c.e}$('ok').textContent=''},
+save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}},
+key=id=>hoje()+'/'+id,
+draw=()=>{
+ for(const v of ['chamada','alunos','treino','locais','equipe'])$('v-'+v).hidden=!S.u||v!==S.v;
+ const R=S.u==='pai'||!!S.mor,te=S.tela;$('v-login').hidden=!!S.u;
+ $('lt').textContent={entrar:'Aulas de natação',prof:'Acesso do professor',reg:'Criar conta'}[te];
+ $('ls').textContent={entrar:'Entre com sua conta Google para ver as aulas do seu condomínio.',prof:'Só para os professores da equipe.',reg:'Para o responsável pelo aluno.'}[te];
+ $('fl').hidden=$('goo').hidden=$('ou').hidden=te==='reg';$('pl').hidden=te!=='prof';
+ $('fl').hidden=$('ou').hidden=$('irreg').hidden=$('irprof').hidden=true;$('neq').hidden=S.u!=='adm';$('fa').hidden=$('ha').hidden=!pode('add');$('ft').hidden=$('ht').hidden=!pode('tre');
+ $('perm').innerHTML=PE.map(([k,n])=>`<button class="pe" role="switch" data-k="${k}" aria-checked="${!!S.perm[k]}">${n}<i></i></button>`).join('');$('fr').hidden=te!=='reg';$('irreg').hidden=$('irprof').hidden=te!=='entrar';$('irent').hidden=te==='entrar';
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.v===S.v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('data').textContent='Hoje, '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ $('turmas').innerHTML=T.map(([n,h],i)=>`<button data-t="${i}" aria-pressed="${i===S.t}">${n}<small>${h}</small></button>`).join('');
+ const g=S.a.filter(a=>a.t===S.t),on=g.filter(a=>S.p[key(a.id)]).length;
+ $('pool').innerHTML=g.map(a=>{const p=!!S.p[key(a.id)];return `<button class="lane" data-p="${a.id}" aria-pressed="${p}">${swim}${esc(a.n)}<span>${p?'Presente':'Toque para marcar'}</span></button>`}).join('')||'<div style="padding:28px 16px">Nenhum aluno nesta turma. Adicione na tela Alunos.</div>';
+ $('sum').innerHTML=`<b>${on} de ${g.length}</b> presentes`;
+ const q=$('busca').value.trim().toLowerCase(),l=S.a.filter(a=>a.n.toLowerCase().includes(q));
+ $('lista').innerHTML=l.map(a=>`<div class="al"><button data-o="${a.id}" aria-expanded="${S.open===a.id}"><span>${esc(a.n)}</span><small>${a.h.length} de ${H.length}</small><small>${T[a.t][0]}</small><div class="bar"><i style="width:${a.h.length/H.length*100}%"></i></div></button>${S.open===a.id?`<div class="sk">${H.map((h,i)=>`<button data-h="${i}" aria-pressed="${a.h.includes(i)}">${h}</button>`).join('')}${pode('rem')?`<button class="del" data-d="${a.id}">Remover aluno</button>`:''}</div>`:''}</div>`).join('')||'<p style="padding-top:16px">Nenhum aluno encontrado.</p>';
+ $('tot').textContent=S.s.reduce((x,s)=>x+s.r*s.m,0).toLocaleString('pt-BR')+' m';$('tots').textContent=S.s.length+(S.s.length===1?' série':' séries');
+ $('series').innerHTML=S.s.map((s,i)=>`<div class="se"><b>${+s.r} × ${+s.m} m</b><span>${esc(s.e)}</span>${pode('tre')?`<button data-x="${i}" aria-label="Remover série ${i+1}">Remover</button>`:''}</div>`).join('');
+ $('undo').hidden=!last||!pode('tre');
+ const tile=(c,i)=>{const m=c.n.match(/^(.*?)\s*(\d+)$/);return `<button data-c="${i}">${m?`<span>${esc(m[1])}</span><b>${m[2]}</b>`:`<span>${esc(c.n)}</span>`}</button>`},cs=S.c.map(tile),c=S.c[S.l];
+ $('g0').innerHTML=cs.slice(0,7).join('');$('g1').innerHTML=cs.slice(7).join('');
+ $('esc').hidden=!!c;$('con').hidden=!c;
+ if(c){$('cn').textContent=c.n;$('ce').textContent=c.e||'Endereço ainda não informado';$('cm').hidden=!c.e;$('cm').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(c.e)}
+ $('fc').hidden=R||!pode('loc');document.querySelector('nav').hidden=!S.u||R;$('modo').hidden=S.u==='pai';$('modo').textContent=S.mor?'Voltar ao modo professor':'Ver como morador';save()};
+const entra=()=>{const p=S.tela==='prof';S.u=p?$('papel').value:'pai';S.v=p?'chamada':'locais';S.mor=0;S.l=-1;last=null;$('fl').reset();eqv();draw();topo()};
+$('tsel').innerHTML=T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,g=S.a.filter(a=>a.t===S.t);
+ if(d.v){S.v=d.v;document.querySelector('main').scrollTop=0}
+ else if(d.t)S.t=+d.t;
+ else if(d.c){S.l=+d.c;abre();document.querySelector('main').scrollTop=0}
+ else if(d.k)S.perm[d.k]=S.perm[d.k]?0:1;
+ else if(b.id==='goo'){window.googleEntrar?window.googleEntrar():window.avisoLogin('O login ainda está carregando. Tente de novo em alguns segundos.');return}
+ else if(b.id==='volta')S.l=-1;
+ else if(b.id==='irreg'||b.id==='irprof'||b.id==='irent'){S.tela={irreg:'reg',irprof:'prof',irent:'entrar'}[b.id];cond();topo()}
+ else if(b.className==='sair'){window.googleSair?.();S.u='';S.mor=0;S.l=-1;S.tela='entrar';topo()}
+ else if(b.id==='modo')S.mor=S.mor?0:1;
+ else if(d.p){const k=key(d.p);S.p[k]?delete S.p[k]:S.p[k]=1}
+ else if(b.id==='todos')g.forEach(a=>S.p[key(a.id)]=1);
+ else if(b.id==='limpar')g.forEach(a=>delete S.p[key(a.id)]);
+ else if(d.o)S.open=S.open===+d.o?0:+d.o;
+ else if(d.h){const a=S.a.find(a=>a.id===S.open),i=+d.h;a.h=a.h.includes(i)?a.h.filter(x=>x!==i):[...a.h,i]}
+ else if(d.d){if(!d.sure){d.sure=1;b.textContent='Toque de novo para remover';return}S.a=S.a.filter(a=>a.id!==+d.d)}
+ else if(d.x){last=[+d.x,S.s.splice(+d.x,1)[0]]}
+ else if(b.id==='undo'){S.s.splice(last[0],0,last[1]);last=null}
+ else return;draw()});
+$('busca').addEventListener('input',draw);
+$('fa').addEventListener('submit',e=>{e.preventDefault();const n=$('nome').value.trim();if(!n)return;S.a.push({id:S.id++,n,t:+$('tsel').value,h:[]});$('nome').value='';$('busca').value='';draw()});
+$('fl').addEventListener('submit',e=>{e.preventDefault();entra()});
+$('fe').addEventListener('submit',e=>{e.preventDefault();S.eq=[0,1].map(i=>({n:$('g'+i+'n').value.trim(),e:$('g'+i+'e').value.trim()}));draw();$('eok').textContent='Salvo'});
+$('fr').addEventListener('submit',e=>{e.preventDefault();S.u='pai';S.v='locais';S.mor=0;S.l=+$('rcond').value;e.target.reset();abre();draw();topo()});
+$('fc').addEventListener('submit',e=>{e.preventDefault();const n=$('cnome').value.trim();if(!n)return;S.c[S.l]={n,e:$('cend').value.trim()};draw();$('ok').textContent='Salvo'});
+$('ft').addEventListener('submit',e=>{e.preventDefault();S.s.push({r:+$('rep').value,m:+$('met').value,e:$('est').value});e.target.reset();last=null;draw()});
+window.avisoLogin=t=>{$('lerr').textContent=t};
+window.definirAcesso=(cargo,email)=>{
+ if(!cargo){if(S.u){S.u='';S.tela='entrar';draw()}return}
+ S.u=cargo;S.v=cargo==='pai'?'locais':'chamada';S.mor=0;S.l=-1;last=null;
+ document.querySelectorAll('.sair').forEach(b=>b.textContent='Sair de '+email);
+ $('lerr').textContent='';eqv();draw();topo()};
+const start=d=>{try{const o=JSON.parse(localStorage.getItem(K));if(o)S={...S,...o}}catch(e){}
+ if(d&&d.S)S={...S,...d.S};S.u='';S.mor=0;S.tela='entrar';abre();cond();eqv();if(d&&d.S)F.forEach((f,i)=>{if(d.f[i]!=null)$(f).value=d.f[i]});draw()},hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,f:F.map(f=>$(f).value)}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-lite.js';
+const app=initializeApp({
+  apiKey:"AIzaSyD5sgCxkIx-goUgD5Cf5piJINCIma6EoWQ",
+  authDomain:"natacao-53e04.firebaseapp.com",
+  projectId:"natacao-53e04",
+  storageBucket:"natacao-53e04.firebasestorage.app",
+  messagingSenderId:"100845645231",
+  appId:"1:100845645231:web:a4948ac4e21fb0630a135a"
+});
+const auth=getAuth(app),db=getFirestore(app);
+auth.languageCode='pt-BR';
+const google=new GoogleAuthProvider();
+google.setCustomParameters({prompt:'select_account'});
+const erros={
+ 'auth/unauthorized-domain':'Este endereço ainda não foi autorizado no Firebase: '+location.hostname,
+ 'auth/operation-not-allowed':'O login com Google ainda não foi ativado no Firebase.',
+ 'auth/popup-blocked':'O navegador bloqueou a janela do Google. Permita pop-ups e tente de novo.',
+ 'auth/network-request-failed':'Sem conexão com a internet. Tente de novo.',
+ 'auth/popup-closed-by-user':'','auth/cancelled-popup-request':''};
+window.googleEntrar=()=>{window.avisoLogin('');
+ signInWithPopup(auth,google).catch(e=>window.avisoLogin(erros[e.code]??'Não foi possível entrar. Código: '+e.code))};
+window.googleSair=()=>signOut(auth);
+// O cargo vem do banco (coleção "equipe", documento com o e-mail). Quem não está lá é responsável.
+const cargo=async email=>{try{
+ const d=await Promise.race([getDoc(doc(db,'equipe',email)),new Promise((_,n)=>setTimeout(n,6000))]);
+ return {geral:'adm',gerente:'ger'}[d.exists()&&d.data().cargo]||'pai'}catch(e){return 'pai'}};
+onAuthStateChanged(auth,async u=>{
+ if(!u)return window.definirAcesso('');
+ window.avisoLogin('Entrando...');
+ const c=await cargo(u.email.toLowerCase());
+ if(auth.currentUser===u)window.definirAcesso(c,u.email)});
+</script></body></html>
